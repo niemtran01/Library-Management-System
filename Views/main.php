@@ -37,7 +37,7 @@
             <a href="/logout" class="btn-signin"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Log Out</a>
           <?php else: ?>
             <a href="/Login" class="btn-signin">Sign In</a>
-            <a href="/Register" class="btn-signup">Sign Up</a>
+            <a href="./Register.php" class="btn-signup">Sign Up</a>
           <?php endif; ?>
         </div>
       </div>
