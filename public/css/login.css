@@ -1,0 +1,269 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    color: #242729;
+    background: #f3f4f6;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.login-page {
+    display: grid;
+    min-height: 100vh;
+    padding: 32px 20px;
+    place-items: center;
+}
+
+.login-card {
+    width: min(100%, 404px);
+    padding: 24px 22px 22px;
+    border: 1px solid #e3e5e7;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(22 28 33 / 3%);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.brand-icon {
+    display: grid;
+    width: 29px;
+    height: 29px;
+    flex: 0 0 29px;
+    color: #252525;
+    border-radius: 9px;
+    background: #ff9800;
+    place-items: center;
+}
+
+.brand-icon .bi {
+    font-size: 17px;
+}
+
+.brand-copy p,
+.login-intro p {
+    margin: 0;
+}
+
+.brand-name {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 20px;
+}
+
+.brand-subtitle {
+    margin-top: 1px !important;
+    color: #666;
+    font-size: 11px;
+    line-height: 15px;
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 18px;
+    padding: 3px;
+    border-radius: 10px;
+    background: #f1f2f3;
+}
+
+.auth-tab {
+    display: grid;
+    min-height: 30px;
+    border-radius: 7px;
+    color: #5f6366;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    place-items: center;
+}
+
+.auth-tab.is-active {
+    color: #171717;
+    background: #ff9800;
+}
+
+.auth-tab:not(.is-active):hover {
+    color: #242729;
+}
+
+.login-intro {
+    margin-bottom: 12px;
+}
+
+.login-intro h1 {
+    margin: 0 0 3px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 22px;
+}
+
+.login-intro p {
+    color: #666;
+    font-size: 11px;
+    line-height: 16px;
+}
+
+.login-errors {
+    margin-bottom: 12px;
+    padding: 9px 11px;
+    border: 1px solid #f1b9b9;
+    border-radius: 6px;
+    color: #9b1c1c;
+    background: #fff3f3;
+    font-size: 12px;
+}
+
+.login-success {
+    margin-bottom: 12px;
+    padding: 9px 11px;
+    border: 1px solid #a9d8b2;
+    border-radius: 6px;
+    color: #236b35;
+    background: #f0fff3;
+    font-size: 12px;
+}
+
+.login-errors ul {
+    margin: 0;
+    padding-left: 17px;
+}
+
+.login-form {
+    display: grid;
+    gap: 13px;
+}
+
+.form-field {
+    display: grid;
+    gap: 4px;
+}
+
+.form-field label {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 15px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-wrap input {
+    display: block;
+    width: 100%;
+    height: 37px;
+    padding: 0 10px;
+    border: 1px solid #e2e4e6;
+    border-radius: 6px;
+    outline: none;
+    color: #242729;
+    background: #fff;
+    font: inherit;
+    font-size: 12px;
+}
+
+.input-wrap.has-icon input {
+    padding-left: 29px;
+}
+
+.input-wrap input::placeholder {
+    color: #92979a;
+}
+
+.input-wrap input:focus {
+    border-color: #e58b00;
+    box-shadow: 0 0 0 2px rgb(255 152 0 / 16%);
+}
+
+.input-icon {
+    position: absolute;
+    top: 50%;
+    left: 9px;
+    color: #666;
+    font-size: 13px;
+    line-height: 1;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: -1px;
+}
+
+.remember-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #666;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.remember-option input {
+    width: 13px;
+    height: 13px;
+    margin: 0;
+    accent-color: #995900;
+}
+
+.forgot-link {
+    color: #995900;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+.submit-button {
+    width: 100%;
+    min-height: 37px;
+    margin-top: -1px;
+    border: 0;
+    border-radius: 6px;
+    color: #171717;
+    background: #ff9800;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.submit-button:hover,
+.auth-tab.is-active:hover {
+    background: #f28f00;
+}
+
+.submit-button:focus-visible,
+.auth-tab:focus-visible,
+.forgot-link:focus-visible {
+    outline: 2px solid #995900;
+    outline-offset: 2px;
+}
+
+@media (max-width: 380px) {
+    .login-card {
+        padding: 22px 18px 20px;
+    }
+
+    .login-intro h1 {
+        font-size: 16px;
+    }
+}
