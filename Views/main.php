@@ -36,8 +36,8 @@
             <span class="library-user-name"><?php echo htmlspecialchars($_SESSION['user_name'], ENT_QUOTES, 'UTF-8'); ?></span>
             <a href="./logout.php" class="btn-signin"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Log Out</a>
           <?php else: ?>
-            <a href="./login.php" class="btn-signin">log in</a>
-            <a href="./register.php" class="btn-signup">sign up</a>
+            <a href="./login.php" class="btn-signin">Sign In</a>
+            <a href="../public/index.php" class="btn-signup">Sign Up</a>
           <?php endif; ?>
         </div>
       </div>

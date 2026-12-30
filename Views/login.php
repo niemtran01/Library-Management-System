@@ -29,7 +29,7 @@
 
                 <nav class="auth-tabs" aria-label="Account options">
                     <span class="auth-tab is-active" aria-current="page">Sign In</span>
-                    <span class="auth-tab">Create Account</span>
+                    <span class="auth-tab"><a href="../public/index.php">Create Account</a></span>
                 </nav>
 
                 <div class="login-intro">
