@@ -1,16 +1,16 @@
 <?php
 
-session_start();
+// session_start();
 
-require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../Controllers/LoginController.php';
+// require_once __DIR__ . '/../config/database.php';
+// require_once __DIR__ . '/../Controllers/LoginController.php';
 
-$route = $_GET['route'] ?? 'login';
+// $route = $_GET['route'] ?? 'login';
 
-if ($route !== 'login') {
-    http_response_code(404);
-    exit('Page not found.');
-}
+// if ($route !== 'login') {
+//     http_response_code(404);
+//     exit('Page not found.');
+// }
 
-$controller = new LoginController($conn);
-$controller->login();
+// $controller = new LoginController($conn);
+// $controller->login();

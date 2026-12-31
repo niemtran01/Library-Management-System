@@ -1,87 +1,47 @@
-<?php
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../public/css/register.css">
 
-if (!isset($errors, $success, $csrfToken, $form, $agreePolicy, $publicBaseUrl)) {
-    $scriptDirectory = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
-    $projectUrl = preg_replace('~/Views$~', '', $scriptDirectory);
-    header('Location: ' . rtrim((string) $projectUrl, '/') . '/public/register.php');
-    exit;
-}
-
-?>
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Đăng ký thành viên | Warm Orange Library</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="<?= htmlspecialchars($publicBaseUrl . 'css/register.css', ENT_QUOTES, 'UTF-8') ?>">
-</head>
-<body>
-    <main class="registration-card">
-        <header class="card-header">
-            <div class="brand-icon" aria-hidden="true">
-                <i class="bi bi-book-half"></i>
-            </div>
-            <div class="heading">
-                <h1>Member Registration</h1>
-                <p class="subtitle">Fill in your personal details to activate your library account.</p>
-            </div>
-            <a class="sign-in-link" href="Login.php">
-                <span aria-hidden="true">←</span> Sign In
-            </a>
-        </header>
-
-        <?php if ($errors): ?>
-            <div class="notice error" role="alert">
-                <ul>
-                    <?php foreach ($errors as $error): ?>
-                        <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-        <?php elseif ($success): ?>
-            <p class="notice success" role="status">Tạo tài khoản thành công! Bạn có thể đăng nhập bằng email vừa đăng ký.</p>
-        <?php endif; ?>
-
-        <form class="registration-form" method="post" action="">
-            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
-            <div class="form-grid">
-                <div class="field">
-                    <label for="full_name">Full Name</label>
-                    <input id="full_name" name="full_name" type="text" maxlength="100" autocomplete="name" placeholder="e.g. Le Hoang Nam" value="<?= htmlspecialchars($form['full_name'], ENT_QUOTES, 'UTF-8') ?>" required>
-                </div>
-                <div class="field">
-                    <label for="phone">Phone Number</label>
-                    <input id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="0901 234 567" value="<?= htmlspecialchars($form['phone'], ENT_QUOTES, 'UTF-8') ?>" required>
-                </div>
-                <div class="field full-width">
-                    <label for="email">Email Address</label>
-                    <input id="email" name="email" type="email" maxlength="100" autocomplete="email" placeholder="nam.le@email.vn" value="<?= htmlspecialchars($form['email'], ENT_QUOTES, 'UTF-8') ?>" required>
-                </div>
-                <div class="field full-width">
-                    <label for="address">Contact Address</label>
-                    <input id="address" name="address" type="text" maxlength="255" autocomplete="street-address" placeholder="Sơn Trà, Đà Nẵng" value="<?= htmlspecialchars($form['address'], ENT_QUOTES, 'UTF-8') ?>" required>
-                </div>
-                <div class="field">
-                    <label for="password">Password</label>
-                    <input id="password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="At least 8 characters" required>
-                </div>
-                <div class="field">
-                    <label for="confirm_password">Confirm Password</label>
-                    <input id="confirm_password" name="confirm_password" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="Re-enter password" required>
-                </div>
-            </div>
-
-            <label class="policy" for="agree_policy">
-                <input id="agree_policy" name="agree_policy" type="checkbox" value="1" <?= $agreePolicy ? 'checked' : '' ?> required>
-                <span>I agree to the borrowing and return policies of Warm Orange Library</span>
-            </label>
-
-            <button class="submit-button" type="submit">Create Member Account</button>
-        </form>
-
-        <p class="footer">Already have an account? <a href="Login.php">Sign in now</a></p>
-    </main>
-</body>
-</html>
+<div class="register-card">
+    <h1>
+    <span class="register-icon">
+        <i class="bi bi-book"></i>
+    </span>
+    Member Registration
+</h1>
+    <form action="/register" method="post">
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="fullName" class="form-control" placeholder="ho van linh" required>
+        </div>
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" class="form-control" placeholder="0901 234 567" required>
+        </div>
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" class="form-control" placeholder="ho.linnh@email.vn" required>
+        </div>
+        <div class="form-group">
+            <label>Contact Address</label>
+            <input type="text" name="address" class="form-control" placeholder="Sơn Trà, Đà Nẵng" required>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" class="form-control" placeholder="At least 8 characters"
+                minlength="8" required>
+        </div>
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" name="passwordConfirm" class="form-control" placeholder="Re-enter password" required>
+        </div>
+        <div class="form-group form-check">
+            <input type="checkbox" name="agree" class="form-check-input" id="exampleCheck1" required>
+            <label class="form-check-label" for="exampleCheck1">I agree to the borrowing and return policies of Warm
+                Orange Library</label>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Member Account</button>
+        <p class="mt-3">Already have an account? <a href="./login.php"><i class="bi bi-box-arrow-in-right"></i> Sign in
+                now</a></p>
+    </form>
+</div>
