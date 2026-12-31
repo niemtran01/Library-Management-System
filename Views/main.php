@@ -37,7 +37,7 @@
             <a href="./logout.php" class="btn-signin"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Log Out</a>
           <?php else: ?>
             <a href="./login.php" class="btn-signin">Sign In</a>
-            <a href="../public/index.php" class="btn-signup">Sign Up</a>
+            <a href="./register.php" class="btn-signup">Sign Up</a>
           <?php endif; ?>
         </div>
       </div>
@@ -51,7 +51,7 @@
   <footer>
     <div class="footer">
         <div>
-            <img src="/img/Logo.png" alt="Logo" class="logo-footer">
+            <!-- <img src="/img/Logo.png" alt="Logo" class="logo-footer"> -->
 
             <p class="title">Your community connector for learning, discovery, and innovation. Bridging knowledge and technology since 2026, now reimagined for the digital age.</p>
             <div class="icon">
